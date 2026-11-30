@@ -1,0 +1,12 @@
+# 忽略 VS Code 编辑器配置文件夹
+.vscode/
+
+# 忽略所有 .log 结尾的日志文件
+*.log
+
+# 忽略 node_modules 依赖包文件夹
+node_modules/
+
+# 忽略临时文件
+*.tmp
+*.temp
