@@ -2,48 +2,553 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Git实验作业</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卿筱苑 · 个人介绍｜Git 实验作业</title>
     <style>
+        /* ===== 基础重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: "Microsoft Yahei", sans-serif;
-            max-width: 720px;
-            margin: 60px auto;
-            padding: 0 20px;
-            color: #333;
-        }
-        h1 {
-            color: #1a4b8c;
-            border-bottom: 3px solid #1a4b8c;
-            padding-bottom: 10px;
-        }
-        .info p {
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
             font-size: 16px;
+            line-height: 1.75;
+            color: #52708a;
+            background: linear-gradient(180deg, #fbfdff 0%, #f0f6fd 50%, #f9fcff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== 顶部导航栏 ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 254, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e9f2fb;
+            box-shadow: 0 2px 14px rgba(120, 160, 200, 0.07);
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #6d9dc8;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-brand .dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a8cfee, #7fadd8);
+            box-shadow: 0 0 0 4px rgba(168, 207, 238, 0.20);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 15px;
+            color: #7d94a9;
+            transition: all 0.25s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #5f8ab3;
+            background: #f1f7fd;
+        }
+
+        .nav-menu a.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #a3cbeb, #7fb0d8);
+            box-shadow: 0 4px 12px rgba(140, 180, 215, 0.28);
+        }
+
+        /* ===== 页面容器 ===== */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        main {
+            padding: 48px 0 20px;
+        }
+
+        /* ===== 个人信息卡片 ===== */
+        .profile-card {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+            padding: 40px 44px;
+            box-shadow: 0 16px 40px rgba(126, 165, 202, 0.11), 0 2px 6px rgba(126, 165, 202, 0.05);
+        }
+
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #bcdcf5, #a3cbeb, #cfe6fa);
+        }
+
+        .profile-card::after {
+            content: "";
+            position: absolute;
+            top: -70px;
+            right: -70px;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 226, 247, 0.40), rgba(200, 226, 247, 0));
+            pointer-events: none;
+        }
+
+        .profile-head {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        /* 头像占位图 */
+        .avatar {
+            flex: 0 0 auto;
+            width: 92px;
+            height: 92px;
+            display: block;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            background: #eef6fe;
+            object-fit: cover;
+            box-shadow: 0 10px 24px rgba(140, 180, 215, 0.26), 0 0 0 1px #e5f0fb;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #5b7f9f;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .profile-tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: #6f9cc4;
+            background: #f2f8fe;
+            border: 1px solid #e2eefb;
+            border-radius: 999px;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .info-item {
+            padding: 18px 20px;
+            background: linear-gradient(180deg, #fbfdff, #f4f9fe);
+            border: 1px solid #ebf3fb;
+            border-radius: 14px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(140, 180, 215, 0.16);
+        }
+
+        .info-label {
+            display: block;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #9db2c6;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #567591;
+            word-break: break-word;
+        }
+
+        /* ===== 区块通用 ===== */
+        .section {
+            margin-top: 48px;
+            scroll-margin-top: 88px;
+        }
+
+        #home.section {
+            margin-top: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .section-head .bar {
+            width: 5px;
+            height: 24px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #b3d5f1, #8dbbe0);
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #5b7f9f;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .section-desc {
+            margin: 4px 0 24px 17px;
+            font-size: 15px;
+            color: #93a8bc;
+        }
+
+        /* ===== 实验内容（列表形式） ===== */
+        .lab-list {
+            list-style: none;
+            background: #ffffff;
+            border: 1px solid #eef5fc;
+            border-radius: 18px;
+            padding: 6px 30px;
+            box-shadow: 0 10px 30px rgba(126, 165, 202, 0.09);
+        }
+
+        .lab-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 22px 0;
+            border-bottom: 1px dashed #edf4fb;
+        }
+
+        .lab-item:last-child {
+            border-bottom: none;
+        }
+
+        .lab-num {
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #7faad0;
+            background: #f3f8fe;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .lab-item:hover .lab-num {
+            color: #ffffff;
+            background: linear-gradient(135deg, #a3cbeb, #7fb0d8);
+            box-shadow: 0 6px 14px rgba(140, 180, 215, 0.30);
+        }
+
+        .lab-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lab-body h3 {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #567591;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .lab-body p {
+            font-size: 14.5px;
             line-height: 1.8;
+            color: #8ea4b8;
         }
-        h2 {
-            color: #2c3e50;
-            margin-top: 30px;
+
+        code {
+            display: inline-block;
+            padding: 2px 10px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12.5px;
+            font-weight: 400;
+            color: #7099be;
+            background: #f4f9fe;
+            border: 1px solid #e6f0fa;
+            border-radius: 6px;
         }
-        ul {
-            line-height: 1.9;
+
+        /* ===== 页脚 ===== */
+        footer {
+            margin-top: 56px;
+            padding: 28px 24px 36px;
+            text-align: center;
+            border-top: 1px solid #ebf3fb;
+            background: rgba(252, 254, 255, 0.7);
+        }
+
+        footer .footer-main {
+            font-size: 15px;
+            font-weight: 600;
+            color: #7ba4c8;
+            letter-spacing: 1px;
+        }
+
+        footer .footer-sub {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #adbccb;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 720px) {
+            .nav-inner {
+                height: 58px;
+                padding: 0 16px;
+            }
+
+            .nav-brand {
+                font-size: 16px;
+            }
+
+            .nav-brand span.brand-text {
+                display: none;
+            }
+
+            .nav-menu a {
+                padding: 7px 14px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            main {
+                padding: 32px 0 16px;
+            }
+
+            .profile-card {
+                padding: 28px 22px;
+                border-radius: 18px;
+            }
+
+            .profile-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+
+            .avatar {
+                width: 76px;
+                height: 76px;
+            }
+
+            .profile-name {
+                font-size: 27px;
+            }
+
+            .info-list {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .section {
+                margin-top: 36px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .lab-list {
+                padding: 4px 18px;
+                border-radius: 16px;
+            }
+
+            .lab-item {
+                gap: 14px;
+                padding: 18px 0;
+            }
+
+            .lab-body h3 {
+                font-size: 16px;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>开发工具与工程实践 — Git 版本控制实验</h1>
 
-    <div class="info">
-        <p><strong>姓名：</strong>卿筱苑</p>
-        <p><strong>学号：</strong>2026316010029</p>
-        <p><strong>班级：</strong>2026级计算机科学与技术专升本3班</p>
-    </div>
+    <!-- ===== 顶部导航栏 ===== -->
+    <header class="navbar">
+        <nav class="nav-inner">
+            <a class="nav-brand" href="#home">
+                <span class="dot"></span>
+                <span class="brand-text">卿筱苑 · 个人主页</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#lab">实验介绍</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <h2>实验内容</h2>
-    <ul>
-        <li>初始化本地 Git 仓库</li>
-        <li>添加文件到暂存区（git add）</li>
-        <li>提交版本记录（git commit）</li>
-        <li>查看提交历史（git log）</li>
-    </ul>
+    <main class="container">
+
+        <!-- ===== 个人信息卡片 ===== -->
+        <section id="home" class="section">
+            <div class="profile-card">
+                <div class="profile-head">
+                    <img class="avatar"
+                         alt="头像占位图"
+                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23eaf4fd'/%3E%3Cstop offset='1' stop-color='%23d3e7f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' fill='url(%23g)'/%3E%3Ccircle cx='48' cy='37' r='16' fill='%23a9cbe8'/%3E%3Cpath d='M16 92c0-17.7 14.3-28 32-28s32 10.3 32 28z' fill='%23a9cbe8'/%3E%3C/svg%3E">
+                    <div>
+                        <h1 class="profile-name">卿筱苑</h1>
+                        <span class="profile-tag">2024 级计算机科学与技术 · 03 班</span>
+                    </div>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">姓 名</span>
+                        <span class="info-value">卿筱苑</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">学 号</span>
+                        <span class="info-value">2026316010029</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">专业班级</span>
+                        <span class="info-value">2024 级计算机科学与技术 03 班</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 实验内容 ===== -->
+        <section id="lab" class="section">
+            <div class="section-head">
+                <span class="bar"></span>
+                <h2 class="section-title">实验内容</h2>
+            </div>
+            <p class="section-desc">本次 Git 版本控制实验的主要知识点，覆盖从本地仓库到远程协作的完整流程。</p>
+
+            <ol class="lab-list">
+                <li class="lab-item">
+                    <span class="lab-num">01</span>
+                    <div class="lab-body">
+                        <h3>仓库初始化与配置 <code>git init / git config</code></h3>
+                        <p>创建本地版本库，配置用户名与邮箱，理解工作区、暂存区、版本库三者的关系。</p>
+                    </div>
+                </li>
+
+                <li class="lab-item">
+                    <span class="lab-num">02</span>
+                    <div class="lab-body">
+                        <h3>工作区与暂存区管理 <code>git add / git status</code></h3>
+                        <p>使用 git add 将文件加入暂存区，git status 查看文件状态变化，理解未跟踪与已修改的区别。</p>
+                    </div>
+                </li>
+
+                <li class="lab-item">
+                    <span class="lab-num">03</span>
+                    <div class="lab-body">
+                        <h3>版本提交 <code>git commit -m</code></h3>
+                        <p>通过 git commit 生成版本快照，编写规范的提交说明，掌握一次提交的完整生命周期。</p>
+                    </div>
+                </li>
+
+                <li class="lab-item">
+                    <span class="lab-num">04</span>
+                    <div class="lab-body">
+                        <h3>查看提交历史 <code>git log / git diff</code></h3>
+                        <p>利用 git log 查看版本演进过程，对比 git diff 查看工作区与版本库之间的差异。</p>
+                    </div>
+                </li>
+
+                <li class="lab-item">
+                    <span class="lab-num">05</span>
+                    <div class="lab-body">
+                        <h3>分支管理与切换 <code>git branch / git checkout</code></h3>
+                        <p>创建、切换与合并分支，理解分支在并行开发中的作用以及合并时可能产生的冲突。</p>
+                    </div>
+                </li>
+
+                <li class="lab-item">
+                    <span class="lab-num">06</span>
+                    <div class="lab-body">
+                        <h3>远程仓库与协作 <code>git remote / git push / git pull</code></h3>
+                        <p>关联远程仓库，推送本地提交并拉取远端更新，完成本地与远程版本库的同步。</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+    </main>
+
+    <!-- ===== 页脚 ===== -->
+    <footer>
+        <div class="footer-main">开发工具与工程实践实验作业</div>
+        <div class="footer-sub">Git 版本控制实验 · 卿筱苑 · 2026316010029</div>
+    </footer>
+
 </body>
 </html>
